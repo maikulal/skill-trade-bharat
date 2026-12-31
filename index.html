@@ -10,6 +10,7 @@
 .question-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0}
 .question-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
 .question-nav button:disabled{opacity:.4;cursor:not-allowed}
+.test-language{display:flex;justify-content:flex-end;gap:6px;margin:8px 0}.test-language button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#edf3fa;color:var(--navy);font-weight:700;cursor:pointer}.test-language button.active{background:var(--navy);color:#fff}
 @media(max-width:480px){.test-dashboard{grid-template-columns:repeat(2,1fr)}}
 </style></head><body><div class="top"></div><header><div class="nav"><div class="brand">🇮🇳 Skill Trade Bharat</div><button class="btn light" id="siteLang">English</button></div></header><section class="hero"><div class="hero-inner"><div>🇮🇳 ITI & CTI विद्यार्थियों के लिए<h1 data-hi="सीखें • अभ्यास करें • सफल बनें" data-en="Learn • Practice • Succeed">सीखें • अभ्यास करें • सफल बनें</h1><p data-hi="10 ट्रेड्स के लिए हिंदी और English में मुफ्त ऑनलाइन मॉक टेस्ट। अपना ट्रेड चुनें, प्रश्न हल करें और तुरंत अपना परिणाम व उत्तरों की व्याख्या देखें।" data-en="Free bilingual online mock tests for 10 trades. Choose your trade, answer questions and review your score with explanations.">10 ट्रेड्स के लिए हिंदी और English में मुफ्त ऑनलाइन मॉक टेस्ट। अपना ट्रेड चुनें, प्रश्न हल करें और तुरंत अपना परिणाम व उत्तरों की व्याख्या देखें।</p><button class="btn primary" onclick="openTest('ICTSM')" data-hi="मॉक टेस्ट शुरू करें" data-en="Start mock test">मॉक टेस्ट शुरू करें</button></div></div></section><main><section class="wrap" id="trades"><div class="head"><h2 data-hi="अपना ट्रेड चुनें" data-en="Choose your trade">अपना ट्रेड चुनें</h2><p data-hi="हर ट्रेड में 10 अभ्यास प्रश्न उपलब्ध हैं।" data-en="ICTSM में 25 और अन्य ट्रेड्स में 10 अभ्यास प्रश्न उपलब्ध हैं।">हर ट्रेड में 10 अभ्यास प्रश्न उपलब्ध हैं।</p></div><div class="cards" id="tradeCards"></div></section><section class="wrap"><div class="head"><h2 data-hi="कैसे अभ्यास करें?" data-en="How to practise?">कैसे अभ्यास करें?</h2></div><div class="how"><div><b>01 — ट्रेड चुनें</b><p class="muted">अपना ITI या CTI ट्रेड चुनें।</p></div><div><b>02 — टेस्ट दें</b><p class="muted">हिंदी या English में प्रश्न हल करें।</p></div><div><b>03 — परिणाम देखें</b><p class="muted">सही, गलत, छोड़े गए उत्तर और explanations देखें।</p></div></div></section></main><footer>Skill Trade Bharat • निःशुल्क शिक्षा • बेहतर कौशल • बेहतर भविष्य</footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="title">Mock Test</h2><button class="close" onclick="closeTest()">✕</button></div><div id="setup"><p id="desc">टेस्ट सेट करें।</p><label class="field">कोर्स / Course</label><select id="course" class="select"><option>ITI</option><option>CTI</option></select><label class="field">भाषा / Language</label><select id="language" class="select"><option value="hi">हिंदी</option><option value="en">English</option></select><label class="field">प्रश्न / Questions</label><select id="count" class="select"><option value="10">10 प्रश्न</option><option value="25">25 प्रश्न</option><option value="50">50 प्रश्न</option></select><p class="muted">इस संस्करण में प्रत्येक ट्रेड के 10 अभ्यास प्रश्न हैं।</p><button class="btn primary" onclick="startTest()">टेस्ट शुरू करें</button></div><div id="quiz" style="display:none"></div><button class="btn primary" id="submit" onclick="grade()" style="display:none;margin-top:15px">जवाब जमा करें / Submit</button><div id="result" style="display:none"></div></div></div>
@@ -46,27 +47,29 @@ function updateTestClock(){
   if(e)e.textContent=formatClock(elapsed);if(r)r.textContent=formatClock(remaining);
   if(remaining<=0){clearInterval(testTimer);testTimer=null;grade(true);}
 }
+function setTestLanguage(value){lang=value;renderCurrentQuestion();}
 function renderCurrentQuestion(){
   const q=questions[currentQuestion],answered=userAnswers.filter(a=>a!==null).length,left=questions.length-answered;
   const progress=Math.round(answered/questions.length*100);
   $('quiz').innerHTML=`
+    <div class="test-language"><button type="button" class="${lang==='hi'?'active':''}" onclick="setTestLanguage('hi')">हिंदी</button><button type="button" class="${lang==='en'?'active':''}" onclick="setTestLanguage('en')">English</button></div>
     <div class="test-dashboard">
-      <div class="test-stat"><b id="elapsedTime">00:00</b><span>बीता समय / Elapsed</span></div>
-      <div class="test-stat"><b id="remainingTime">${formatClock(testDurationMs-(Date.now()-testStartedAt))}</b><span>बाकी समय / Remaining</span></div>
-      <div class="test-stat"><b>${answered}/${questions.length}</b><span>हल किए / Answered</span></div>
-      <div class="test-stat"><b>${left}</b><span>बाकी प्रश्न / Left</span></div>
+      <div class="test-stat"><b id="elapsedTime">00:00</b><span>${lang==='hi'?'बीता समय':'Elapsed'}</span></div>
+      <div class="test-stat"><b id="remainingTime">${formatClock(testDurationMs-(Date.now()-testStartedAt))}</b><span>${lang==='hi'?'बाकी समय':'Remaining'}</span></div>
+      <div class="test-stat"><b>${answered}/${questions.length}</b><span>${lang==='hi'?'हल किए':'Answered'}</span></div>
+      <div class="test-stat"><b>${left}</b><span>${lang==='hi'?'बाकी प्रश्न':'Questions left'}</span></div>
     </div>
     <div class="progress-track"><div class="progress-fill" style="width:${progress}%"></div></div>
-    <p class="muted">${selected} • ${$('course').value} • ${lang==='hi'?'हिंदी':'English'} • प्रश्न ${currentQuestion+1} / ${questions.length}</p>
+    <p class="muted">${selected} • ${$('course').value} • ${lang==='hi'?'हिंदी':'English'} • ${lang==='hi'?'प्रश्न':'Question'} ${currentQuestion+1} / ${questions.length}</p>
     <div class="question-panel">
       <div class="question">${currentQuestion+1}. ${q[lang==='hi'?0:1]}</div>
       ${q[2].map((op,j)=>`<label class="option"><input type="radio" name="currentAnswer" value="${j}" ${userAnswers[currentQuestion]===j?'checked':''} onchange="saveCurrentAnswer(${j})"> ${optionText(op,lang)}</label>`).join('')}
     </div>
     <div class="question-nav">
-      <button class="btn light" onclick="goToQuestion(-1)" ${currentQuestion===0?'disabled':''}>← पिछला / Previous</button>
-      <button class="btn primary" onclick="goToQuestion(1)" ${currentQuestion===questions.length-1?'disabled':''}>अगला / Next →</button>
+      <button class="btn light" onclick="goToQuestion(-1)" ${currentQuestion===0?'disabled':''}>${lang==='hi'?'← पिछला':'← Previous'}</button>
+      <button class="btn primary" onclick="goToQuestion(1)" ${currentQuestion===questions.length-1?'disabled':''}>${lang==='hi'?'अगला':'Next'} →</button>
     </div>
-    <button class="btn primary" style="margin-top:14px;width:100%" onclick="grade()">टेस्ट जमा करें / Submit Test</button>`;
+    <button class="btn primary" style="margin-top:14px;width:100%" onclick="grade()">${lang==='hi'?'टेस्ट जमा करें':'Submit Test'}</button>`;
   updateTestClock();
 }
 function saveCurrentAnswer(value){userAnswers[currentQuestion]=Number(value);renderCurrentQuestion();}
