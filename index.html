@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b70">
+<title>Skill Trade Bharat | ITI & CTI Mock Tests</title>
+<style>
+:root{--navy:#123b70;--blue:#1769aa;--orange:#ff9933;--green:#138808;--ink:#17243a;--muted:#65748b;--paper:#f5f8fc;--line:#e4eaf2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.topline{height:6px;background:linear-gradient(90deg,var(--orange) 0 33.33%,#fff 33.33% 66.66%,var(--green) 66.66%)}
+header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #10294b12}.nav{max-width:1120px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy)}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,var(--orange),#fff 50%,var(--green));display:grid;place-items:center;font-weight:900;color:var(--navy);border:1px solid #e7eaf0}.brand strong{display:block;font-size:17px;line-height:1.15}.brand small{color:var(--muted);font-size:11px}
+nav{display:flex;gap:22px;align-items:center}nav a{font-size:14px;text-decoration:none;color:#40516a;font-weight:650}.actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:750;cursor:pointer}.btn-primary{background:var(--navy);color:#fff}.btn-light{background:#edf3fa;color:var(--navy)}
+.hero{background:linear-gradient(115deg,#fff 0%,#fff 53%,#fff7ed 53%,#f1fff0 100%);border-bottom:1px solid var(--line);overflow:hidden}.hero-inner{max-width:1120px;margin:auto;padding:58px 20px 54px;display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:#eef5ff;color:var(--blue);border-radius:99px;padding:7px 12px;font-size:12px;font-weight:800}.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.13;letter-spacing:-1.2px;margin:17px 0 14px;color:#102e56}.hero h1 span{color:var(--green)}.hero p{max-width:620px;color:#5d6c80;font-size:16px;line-height:1.75;margin:0 0 24px}.hero-buttons{display:flex;gap:10px;flex-wrap:wrap}.hero-card{background:#fff;border:1px solid #e8edf4;border-radius:22px;padding:23px;box-shadow:0 18px 50px #163c6815}.hero-card h3{margin:0 0 15px;color:var(--navy)}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:15px;border-radius:14px;background:#f5f8fc}.stat b{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.wrap{max-width:1120px;margin:auto;padding:42px 20px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.section-head h2{margin:0;color:#17365e;font-size:26px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 6px 20px #163c6808}.trade-icon{width:43px;height:43px;border-radius:12px;background:#edf5ff;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.card h3{margin:0 0 6px;color:#1b365a;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.card .link{display:inline-block;margin-top:14px;color:var(--blue);font-weight:750;font-size:13px;text-decoration:none}
+.testband{background:var(--navy);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.testband h2{margin:0 0 7px;font-size:24px}.testband p{margin:0;color:#d9e7f8;font-size:14px}.testband .btn{background:#fff;color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}.step b{display:block;color:var(--navy);margin-bottom:6px}.step span{font-size:13px;color:var(--muted);line-height:1.55}
+footer{background:#102b50;color:#dce8f5;padding:26px 20px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}.foot strong{color:#fff}
+.modal{display:none;position:fixed;inset:0;background:#06162dcc;z-index:10;padding:18px;overflow:auto}.modal.show{display:grid;place-items:center}.dialog{background:#fff;width:min(620px,100%);border-radius:18px;padding:22px;max-height:92vh;overflow:auto}.dialog-top{display:flex;justify-content:space-between;align-items:center}.dialog h2{margin:0;color:var(--navy)}.close{border:0;background:#edf2f8;border-radius:9px;padding:8px 11px;font-size:18px}.q{font-weight:750;margin:22px 0 12px}.option{display:block;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}.option input{margin-right:9px}.result{background:#eef8ef;border-radius:12px;padding:14px;margin-top:15px;display:none}
+@media(max-width:760px){nav{display:none}.hero-inner{grid-template-columns:1fr;padding-top:38px}.hero-card{max-width:520px}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.testband{grid-template-columns:1fr}.wrap{padding:32px 16px}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.brand strong{font-size:15px}.hero h1{font-size:35px}.actions .btn{padding:9px 11px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="nav">
+<a class="brand" href="#"><div class="logo">STB</div><div><strong>Skill Trade Bharat</strong><small>Learn • Practice • Succeed</small></div></a>
+<nav><a href="#trades" data-hi="ट्रेड्स" data-en="Trades">ट्रेड्स</a><a href="#tests" data-hi="मॉक टेस्ट" data-en="Mock Tests">मॉक टेस्ट</a><a href="#how" data-hi="कैसे काम करता है" data-en="How it works">कैसे काम करता है</a></nav>
+<div class="actions"><button class="btn btn-light" id="lang">English</button><button class="btn btn-primary" onclick="openTest()" data-hi="टेस्ट दें" data-en="Take a test">टेस्ट दें</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="hero-inner">
+<div><div class="eyebrow">🇮🇳 <span data-hi="भारत के ITI और CTI विद्यार्थियों के लिए" data-en="For ITI & CTI learners across India">भारत के ITI और CTI विद्यार्थियों के लिए</span></div>
+<h1 data-hi="आपकी मेहनत को मिलेगी<br><span>सही दिशा, सही तैयारी।</span>" data-en="Give your hard work<br><span>the right direction.</span>">आपकी मेहनत को मिलेगी<br><span>सही दिशा, सही तैयारी।</span></h1>
+<p data-hi="ITI और CTI के सभी ट्रेड्स के लिए हिंदी और English में ऑनलाइन मॉक टेस्ट। अभ्यास करें, अपनी तैयारी जांचें और आत्मविश्वास के साथ आगे बढ़ें।" data-en="Free online mock tests in Hindi and English for ITI and CTI trades. Practice, check your preparation and move forward with confidence.">ITI और CTI के सभी ट्रेड्स के लिए हिंदी और English में ऑनलाइन मॉक टेस्ट। अभ्यास करें, अपनी तैयारी जांचें और आत्मविश्वास के साथ आगे बढ़ें।</p>
+<div class="hero-buttons"><button class="btn btn-primary" onclick="openTest()" data-hi="अभी मॉक टेस्ट शुरू करें →" data-en="Start a mock test →">अभी मॉक टेस्ट शुरू करें →</button><a class="btn btn-light" href="#trades" style="text-decoration:none" data-hi="ट्रेड देखें" data-en="Explore trades">ट्रेड देखें</a></div>
+</div>
+<div class="hero-card"><h3 data-hi="आपकी तैयारी, एक ही जगह" data-en="Your preparation, all in one place">आपकी तैयारी, एक ही जगह</h3><div class="statgrid"><div class="stat"><b>100%</b><span data-hi="निःशुल्क अभ्यास" data-en="Free practice">निःशुल्क अभ्यास</span></div><div class="stat"><b>2</b><span data-hi="भाषाएँ" data-en="Languages">भाषाएँ</span></div><div class="stat"><b>ITI</b><span data-hi="सभी ट्रेड्स" data-en="All trades">सभी ट्रेड्स</span></div><div class="stat"><b>CTI</b><span data-hi="ट्रेनिंग तैयारी" data-en="Training practice">ट्रेनिंग तैयारी</span></div></div></div>
+</div></section>
+<section class="wrap" id="trades"><div class="section-head"><div><h2 data-hi="अपना ट्रेड चुनें" data-en="Choose your trade">अपना ट्रेड चुनें</h2><p data-hi="अपने ट्रेड के अनुसार अभ्यास शुरू करें।" data-en="Start practising according to your trade.">अपने ट्रेड के अनुसार अभ्यास शुरू करें।</p></div></div>
+<div class="cards">
+<div class="card"><div class="trade-icon">💻</div><h3>ICTSM</h3><p>Information & Communication Technology System Maintenance</p><a class="link" href="#tests" onclick="openTest()">मॉक टेस्ट शुरू करें →</a></div>
+<div class="card"><div class="trade-icon">📡</div><h3>CHNM</h3><p>Computer Hardware & Network Maintenance</p><a class="link" href="#tests" onclick="openTest()">मॉक टेस्ट शुरू करें →</a></div>
+<div class="card"><div class="trade-icon">⚡</div><h3 data-hi="इलेक्ट्रिशियन" data-en="Electrician">इलेक्ट्रिशियन</h3><p>Electrician — CTS / ITI</p><a class="link" href="#tests" onclick="openTest()">मॉक टेस्ट शुरू करें →</a></div>
+<div class="card"><div class="trade-icon">🔧</div><h3 data-hi="फिटर" data-en="Fitter">फिटर</h3><p>Fitter — CTS / ITI</p><a class="link" href="#tests" onclick="openTest()">मॉक टेस्ट शुरू करें →</a></div>
+<div class="card"><div class="trade-icon">🖥️</div><h3 data-hi="कोपा" data-en="COPA">कोपा</h3><p>Computer Operator and Programming Assistant</p><a class="link" href="#tests" onclick="openTest()">मॉक टेस्ट शुरू करें →</a></div>
+<div class="card"><div class="trade-icon">➕</div><h3 data-hi="अन्य ट्रेड्स" data-en="More trades">अन्य ट्रेड्स</h3><p data-hi="अन्य CTS, SCVT और New Age ट्रेड्स जल्द जोड़े जाएंगे।" data-en="More CTS, SCVT and New Age trades will be added.">अन्य CTS, SCVT और New Age ट्रेड्स जल्द जोड़े जाएंगे।</p><a class="link" href="#tests" onclick="openTest()">अभ्यास देखें →</a></div>
+</div></section>
+<section class="wrap" id="tests"><div class="testband"><div><h2 data-hi="तैयारी को परखने का समय!" data-en="Time to test your preparation!">तैयारी को परखने का समय!</h2><p data-hi="छोटे डेमो टेस्ट से शुरुआत करें। आगे विषयवार और पूर्ण मॉक टेस्ट उपलब्ध होंगे।" data-en="Begin with a short demo test. Topic-wise and full mock tests will follow.">छोटे डेमो टेस्ट से शुरुआत करें। आगे विषयवार और पूर्ण मॉक टेस्ट उपलब्ध होंगे।</p></div><button class="btn" onclick="openTest()" data-hi="डेमो टेस्ट दें" data-en="Try demo test">डेमो टेस्ट दें</button></div></section>
+<section class="wrap" id="how"><div class="section-head"><div><h2 data-hi="कैसे करें अभ्यास?" data-en="How to practise?">कैसे करें अभ्यास?</h2><p data-hi="तीन आसान कदमों में अपनी तैयारी शुरू करें।" data-en="Begin your preparation in three simple steps.">तीन आसान कदमों में अपनी तैयारी शुरू करें।</p></div></div><div class="steps"><div class="step"><b>01 — ट्रेड चुनें</b><span data-hi="अपना ITI या CTI ट्रेड चुनें।" data-en="Choose your ITI or CTI trade.">अपना ITI या CTI ट्रेड चुनें।</span></div><div class="step"><b>02 — टेस्ट दें</b><span data-hi="हिंदी या English में प्रश्न हल करें।" data-en="Answer questions in Hindi or English.">हिंदी या English में प्रश्न हल करें।</span></div><div class="step"><b>03 — परिणाम देखें</b><span data-hi="अपना स्कोर देखें और कमजोर टॉपिक पर दोबारा अभ्यास करें।" data-en="Review your score and practise weaker topics again.">अपना स्कोर देखें और कमजोर टॉपिक पर दोबारा अभ्यास करें।</span></div></div></section>
+</main>
+<footer><div class="foot"><div><strong>Skill Trade Bharat</strong><br>ITI & CTI Mock Test Platform</div><div>निःशुल्क शिक्षा • बेहतर कौशल • बेहतर भविष्य</div><div>© 2026 Skill Trade Bharat</div></div></footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-top"><h2>डेमो मॉक टेस्ट</h2><button class="close" onclick="closeTest()">✕</button></div><div id="quiz"></div><button class="btn btn-primary" id="submit" onclick="grade()">जवाब जमा करें</button><div class="result" id="result"></div></div></div>
+<script>
+let english=false;
+document.getElementById('lang').onclick=()=>{english=!english;document.getElementById('lang').textContent=english?'हिंदी':'English';document.querySelectorAll('[data-hi]').forEach(el=>{el.innerHTML=english?el.dataset.en:el.dataset.hi;});};
+const questions=[
+{q:'कंप्यूटर में CPU का पूरा नाम क्या है?',e:'What is the full form of CPU?',o:['Central Processing Unit','Computer Personal Unit','Control Program Utility','Central Power Unit'],a:0},
+{q:'कंप्यूटर नेटवर्क में LAN का अर्थ क्या है?',e:'What does LAN stand for in computer networking?',o:['Large Area Network','Local Area Network','Linked Access Node','Long Access Network'],a:1},
+{q:'कंप्यूटर की अस्थायी मेमोरी कौन-सी है?',e:'Which is the temporary memory of a computer?',o:['ROM','Hard Disk','RAM','DVD'],a:2}
+];
+function openTest(){document.getElementById('modal').classList.add('show');document.getElementById('result').style.display='none';document.getElementById('submit').style.display='inline-block';document.getElementById('quiz').innerHTML=questions.map((q,i)=>`<div class="q">${i+1}. ${english?q.e:q.q}</div>${q.o.map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}">${o}</label>`).join('')}`).join('');}
+function closeTest(){document.getElementById('modal').classList.remove('show')}
+function grade(){let score=0;questions.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v&&Number(v.value)===q.a)score++});let r=document.getElementById('result');r.style.display='block';r.innerHTML=`<b>आपका स्कोर: ${score} / ${questions.length}</b><br>यह केवल वेबसाइट का डेमो टेस्ट है।`;document.getElementById('submit').style.display='none'}
+</script>
+</body></html>
